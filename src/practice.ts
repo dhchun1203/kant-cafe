@@ -38,7 +38,8 @@ const labels: string[] = drinks.map(
 console.log(labels);
 
 // spread syntax
-// const item = {a:1, b:2};
+const item = { a: 1, b: 2 };
+console.log(item, { ...item, b: 3 });
 // {...item} // {a:1, b:2}
 // {...item, b:3}  // {a:1, b:2, b:3} -> {a:1, b:3}
 
