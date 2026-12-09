@@ -12,7 +12,7 @@ console.log(prices);
 
 // 3. 함수 매개변수의 타입, 반환 타입
 function total(price: number, quantity: number): number {
-  return price * quantity;
+    return price * quantity;
 }
 
 console.log(total(price, quantity));
@@ -24,8 +24,8 @@ console.log(nums, double);
 
 // 객체 배열
 const drinks = [
-  { name: "아메리카노", price: 3000 },
-  { name: "레몬티", price: 4000 },
+    { name: "아메리카노", price: 3000 },
+    { name: "레몬티", price: 4000 },
 ];
 
 // 이름만 추출 -> ["아메리카노", "레몬티"]
@@ -33,7 +33,7 @@ const names: string[] = drinks.map((drink) => drink.name);
 console.log(names);
 
 const labels: string[] = drinks.map(
-  (drink) => `${drink.name} ${drink.price}원`,
+    (drink) => `${drink.name} ${drink.price}원`,
 );
 console.log(labels);
 
@@ -51,3 +51,19 @@ console.log(item, { ...item, b: 3 });
 const scores = [10, 20, 30];
 
 const scoreSum = scores.reduce((sum, score) => sum + score, 0);
+
+// filter
+const ages = [5, 12, 20, 31];
+
+const adults = ages.filter((age) => age >= 18);
+console.log(adults);
+
+// 객체 배열
+const menuList = [
+    { name: "아메리카노", price: 3000 },
+    { name: "카페모카", price: 4000 },
+    { name: "자몽티", price: 4500 },
+];
+
+const search = menuList.filter((m) => m.name.includes("아이스크림"));
+console.log(search.map((m) => m.name));
