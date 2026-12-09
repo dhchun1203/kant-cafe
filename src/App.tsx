@@ -6,6 +6,8 @@ import MenuCard from "./MenuCard";
 import type { CartItem, Menu } from "./types";
 // Hook 가져오기
 import { useState } from "react";
+// 폼 제출용(submit) 이벤트
+import type { SubmitEvent } from "react";
 
 function App() {
     // 장바구니 상태 (처음에 빈 배열)
@@ -67,6 +69,7 @@ function App() {
     //   total = total + item.menu.price * item.quantity;
     // }
 
+    // =================================================
     // 합계 금액 계산 for
     let total: number = 0;
     for (let i: number = 0; i < cart.length; i++) {
@@ -74,10 +77,32 @@ function App() {
         total = total + item.menu.price * item.quantity;
     }
 
+    // =================================================
     // 검색어 상태 정의 (state)
     const [query, setQuery] = useState("");
     // 검색어가 포함된 메뉴만 필터링 처리
     const filtered = menus.filter((menu) => menu.name.includes(query.trim()));
+
+    // =================================================
+    // 주문 기능
+    // 주문자 이름 상태 정의
+    const [customer, setCustomer] = useState("");
+
+    // 주문 폼 제출 처리
+    function submitOrder(e: SubmitEvent<HTMLFormElement>) {
+        // 화면 갱신 동작 방지
+        e.preventDefault();
+        // 이름이 입력되지 않았거나, 장바구니(cart)가 비어있는 경우
+        if (!customer.trim() || cart.length === 0) {
+            alert(`장바구니가 비어있습니다.`);
+            return;
+        }
+
+        // TODO: 백엔드 서버에 데이터 전송
+        // 확인 메세지 출력
+        alert(`${customer}님 주문이 완료되었습니다.`);
+        setCart([]);
+    }
 
     return (
         <div className="min-h-screen bg-stone-100 text-stone-800">
@@ -95,10 +120,18 @@ function App() {
             <main className="mx-auto grid max-w-5xl gap-6 p-6 lg:grid-cols-3">
                 {/* 왼쪽 2칸: 메뉴 영역 (검색창·로딩 문구는 나중에 section 위에 들어옵니다) */}
                 <div className="lg:col-span-2">
+                    {/* 검색창: 입력값을 query 상태에 연결 */}
+                    <input
+                        className="mb-4 border rounded-xl p-2 border-stone-300 w-full"
+                        placeholder="메뉴 검색"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                    />
+
                     {/* 메뉴 카드 목록: 작은 화면 1열, sm(640px~) 2열 */}
                     <section className="grid gap-4 sm:grid-cols-2">
                         {/* 메뉴 카드 1장 */}
-                        {menus.map((menu) => (
+                        {filtered.map((menu) => (
                             <MenuCard
                                 key={menu.id}
                                 menu={menu}
@@ -129,6 +162,24 @@ function App() {
                     <p className="mt-2 font-bold pt-4 border-t">
                         합계: {total.toLocaleString()}원
                     </p>
+                    <form
+                        className="flex justify-between"
+                        onSubmit={submitOrder}
+                    >
+                        <input
+                            className="border-b pl-2 pr-2 mr-2 w-2/3"
+                            placeholder="이름을 입력해주세요."
+                            required
+                            value={customer}
+                            onChange={(e) => setCustomer(e.target.value)}
+                        />
+                        <button
+                            disabled={cart.length === 0}
+                            className="border rounded-2xl p-2 shadow-xl disabled:opacity-40"
+                        >
+                            주문 확인
+                        </button>
+                    </form>
                 </aside>
             </main>
         </div>
@@ -136,3 +187,6 @@ function App() {
 }
 
 export default App;
+
+// 1. 이름 , 주문하기 버튼 css 적용
+// 2. 장바구니 비어있는 경우 메시지 출력 (팝업)
